@@ -1,0 +1,276 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --win-face: #dce3ec;
+    --win-panel: #eceef2;
+    --win-light: #ffffff;
+    --win-midlight: #e5ebf3;
+    --win-shadow: #7f8c9d;
+    --win-dark: #2c3849;
+    --aero-blue-1: #1a66c7;
+    --aero-blue-2: #3da5f5;
+    --aero-aqua: #2dd4bf;
+    --aero-ink: #0f1c2e;
+    --lcd-bg: #0c1926;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Tahoma', 'Verdana', 'Plus Jakarta Sans', sans-serif;
+    color: var(--aero-ink);
+    background: #1a66c7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+.font-pixel {
+  font-family: 'Silkscreen', 'VT323', monospace;
+}
+
+.font-lcd {
+  font-family: 'VT323', 'Silkscreen', monospace;
+}
+
+/* Classic Windows 95/98 + Aero 3D Bevels */
+.win-bevel-out {
+  background-color: var(--win-face);
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #4d5a6b;
+  border-bottom: 2px solid #4d5a6b;
+  box-shadow: inset -1px -1px 0 #9aa7b8, inset 1px 1px 0 #eef3f9;
+}
+
+.win-bevel-in {
+  background-color: #ffffff;
+  border-top: 2px solid #6b788a;
+  border-left: 2px solid #6b788a;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  box-shadow: inset 1px 1px 0 #3f4b5b, inset -1px -1px 0 #dce3ec;
+}
+
+.win-well {
+  background-color: #e6ecf4;
+  border-top: 1px solid #7f8c9d;
+  border-left: 1px solid #7f8c9d;
+  border-right: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+}
+
+.win-btn {
+  background: linear-gradient(180deg, #f8fbff 0%, #e4eaf2 52%, #d4dce8 100%);
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #4d5a6b;
+  border-bottom: 2px solid #4d5a6b;
+  box-shadow: inset -1px -1px 0 #9aa7b8;
+  color: #0f1c2e;
+  transition: transform 80ms ease, filter 120ms ease;
+}
+
+.win-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #ffffff 0%, #ebf3fc 52%, #dce8f8 100%);
+}
+
+.win-btn:active:not(:disabled),
+.win-btn-pressed {
+  background: linear-gradient(180deg, #c9d5e6 0%, #dce4f0 100%);
+  border-top: 2px solid #4d5a6b;
+  border-left: 2px solid #4d5a6b;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  box-shadow: inset 1px 1px 2px rgba(15, 28, 46, 0.25);
+  transform: translate(1px, 1px);
+}
+
+.win-btn-active-blue {
+  background: linear-gradient(180deg, #2d87f0 0%, #1562c8 50%, #0f4ea6 100%);
+  border-top: 2px solid #8ec8ff;
+  border-left: 2px solid #8ec8ff;
+  border-right: 2px solid #09326d;
+  border-bottom: 2px solid #09326d;
+  color: #ffffff;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+}
+
+/* Frutiger Aero Glossy Title Bar */
+.aero-titlebar {
+  background: linear-gradient(
+    180deg,
+    #52b1ff 0%,
+    #257de4 45%,
+    #135ec1 50%,
+    #1f72db 100%
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(8, 30, 68, 0.7);
+}
+
+.aero-titlebar-inactive {
+  background: linear-gradient(180deg, #9eb4cf 0%, #7d94b2 50%, #6b83a1 100%);
+  color: #eef4fb;
+}
+
+/* Glossy Aqua Shutter / Primary CTA */
+.aero-gloss-btn {
+  background: linear-gradient(
+    180deg,
+    #7ee8ff 0%,
+    #26a7f5 46%,
+    #0e73d6 52%,
+    #1692ee 100%
+  );
+  border: 2px solid #0a468c;
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.78),
+    inset 0 -2px 3px rgba(6, 40, 88, 0.45),
+    0 3px 8px rgba(10, 52, 112, 0.35);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(6, 36, 80, 0.65);
+  transition: transform 90ms ease, filter 140ms ease, box-shadow 140ms ease;
+}
+
+.aero-gloss-btn:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+
+.aero-gloss-btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+  box-shadow:
+    inset 0 2px 4px rgba(6, 36, 80, 0.55),
+    0 1px 3px rgba(10, 52, 112, 0.35);
+}
+
+.aero-green-btn {
+  background: linear-gradient(
+    180deg,
+    #a8f88b 0%,
+    #48ca35 46%,
+    #269d1b 52%,
+    #3ab92b 100%
+  );
+  border: 2px solid #166010;
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.75),
+    inset 0 -2px 3px rgba(10, 62, 10, 0.45),
+    0 2px 6px rgba(16, 80, 14, 0.3);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(8, 48, 8, 0.65);
+}
+
+/* Retro Beveled Range Slider */
+.retro-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 18px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.retro-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  background: #b7c3d4;
+  border-top: 1px solid #596678;
+  border-left: 1px solid #596678;
+  border-right: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+}
+
+.retro-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 18px;
+  margin-top: -7px;
+  background: linear-gradient(180deg, #ffffff 0%, #dce4f0 60%, #b8c5d8 100%);
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #3f4b5b;
+  border-bottom: 2px solid #3f4b5b;
+}
+
+.retro-slider::-moz-range-track {
+  height: 6px;
+  background: #b7c3d4;
+  border-top: 1px solid #596678;
+  border-left: 1px solid #596678;
+  border-right: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+}
+
+.retro-slider::-moz-range-thumb {
+  width: 13px;
+  height: 18px;
+  border-radius: 0;
+  background: linear-gradient(180deg, #ffffff 0%, #dce4f0 60%, #b8c5d8 100%);
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #3f4b5b;
+  border-bottom: 2px solid #3f4b5b;
+}
+
+/* Frutiger Aero Translucent Glass Panel */
+.aero-glass-bar {
+  background: linear-gradient(
+    180deg,
+    rgba(235, 246, 255, 0.88) 0%,
+    rgba(199, 226, 250, 0.82) 50%,
+    rgba(176, 213, 246, 0.86) 100%
+  );
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 -2px 10px rgba(10, 48, 102, 0.28);
+}
+
+/* Subtle CRT / CCD Scanline Overlay */
+.ccd-scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(0, 18, 42, 0.08) 0px,
+    rgba(0, 18, 42, 0.08) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Classic Blue Scrollbars */
+::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+
+::-webkit-scrollbar-track {
+  background: #d9e1ec;
+  border-left: 1px solid #8a98aa;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #f4f7fb 0%, #d4dce8 100%);
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #4d5a6b;
+  border-bottom: 2px solid #4d5a6b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

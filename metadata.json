@@ -1,0 +1,6 @@
+{
+  "name": "AeroCam Studio 2005",
+  "description": "Nostalgic Frutiger Aero and Windows 95/98 retro digital camera studio with live webcam effects, Y2K stickers, photo editor, and camera roll.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": []
+}
